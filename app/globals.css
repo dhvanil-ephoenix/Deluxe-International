@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #142B4A;
+  --color-primary-hover: #0B1F36;
+  --color-accent: #3478F6;
+  --color-background: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+  --color-border: #E8EDF3;
+  --color-border-strong: #CBD5E1;
+  --color-text: #1E293B;
+  --color-text-secondary: #64748B;
+  --admin-sidebar-width: 16rem;
+}
+
+* {
+  box-sizing: border-box;
+  /* Keep every scrollable surface usable while hiding native scrollbar chrome. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+html {
+  background-color: var(--color-background);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(52, 120, 246, 0.35);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Modal overlay positioned relative to main content area */
+.admin-modal-overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 40;
+  margin: 0;
+  transition: left 300ms ease-in-out;
+}
+
+@media (min-width: 1024px) {
+  .admin-modal-overlay {
+    left: var(--admin-sidebar-width, 16rem);
+  }
+}
+
+/* Dashboard tables become compact cards on phones; desktop keeps the original table layout. */
+@media (max-width: 1023px) {
+  #low-stock-products .overflow-x-auto {
+    overflow-x: visible;
+  }
+
+  #low-stock-products table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #low-stock-products thead {
+    display: none;
+  }
+
+  #low-stock-products tbody {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  #low-stock-products tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.625rem 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  #low-stock-products tbody td {
+    min-width: 0;
+    padding: 0;
+  }
+
+  #low-stock-products tbody td:first-child {
+    grid-column: 1 / -1;
+  }
+
+  #low-stock-products tbody td:first-child > div {
+    min-width: 0;
+  }
+
+  #low-stock-products tbody td:first-child p {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #low-stock-products tbody td:nth-child(2),
+  #low-stock-products tbody td:nth-child(3) {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  #low-stock-products tbody td:nth-child(2)::before {
+    content: "Category: ";
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  #low-stock-products tbody td:nth-child(3)::before {
+    content: "Available: ";
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  #low-stock-products tbody td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
+
+  #low-stock-products tbody td:nth-child(5) {
+    display: none;
+  }
+}
